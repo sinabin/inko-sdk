@@ -274,7 +274,10 @@ const viewer = Inko.mount('#inko', {
 - 운영 환경은 HTTPS를 사용합니다.
 - 호스트 CSP의 `frame-src`에 뷰어 origin을 허용합니다.
 - 다른 origin에 뷰어를 둘 때는 빌드 시 `VITE_ALLOWED_ORIGINS`에 호스트 origin을
-  정확히 등록하고 PDF 서버의 CORS 정책도 설정합니다.
+  정확히 등록합니다.
+- PDF는 뷰어와 같은 origin에서 제공합니다. 배포 뷰어의 CSP가 `connect-src 'self' blob:`라서
+  PDF 서버에 CORS를 허용해도 다른 origin의 `pdfUrl`은 차단됩니다. 호스트 서버로 중계하거나,
+  호스트 페이지에서 받아 `URL.createObjectURL(blob)` 주소를 `pdfUrl`로 넘깁니다.
 - PDF URL과 Base64 입력 크기 제한을 호스트 API에서도 적용합니다.
 - `readOnly`는 UI 설정입니다. 서버 권한 검사를 대신하지 않습니다.
 - 비밀값이나 접근 토큰을 URL 또는 `canvasData`에 넣지 않습니다.
@@ -285,7 +288,8 @@ const viewer = Inko.mount('#inko', {
 | --- | --- |
 | iframe이 비어 있음 | `src`가 200을 반환하는지, CSP `frame-src`가 허용하는지 |
 | `onReady`가 호출되지 않음 | 호스트와 뷰어 origin, `VITE_ALLOWED_ORIGINS` 설정 |
-| PDF가 401/403 | PDF URL의 쿠키·CORS·서버 권한 정책 |
+| PDF가 401/403 | PDF URL의 쿠키·서버 권한 정책 |
+| 콘솔에 `connect-src` 위반 | PDF가 뷰어와 다른 origin에 있는지 |
 | 자동 저장 호출이 너무 잦음 | `onChange`를 호스트 코드에서 debounce |
 | 저장 후 복원이 안 됨 | `onSave`의 문자열을 변형 없이 `initialCanvasData`로 전달했는지 |
 

@@ -13,6 +13,20 @@ Inko는 무료 오픈소스 self-hosted PDF 주석 SDK입니다. 호스트 앱�
 Inko는 [NextH](https://nexth.co.kr/)가 공개합니다. 구현과 기술적 한계를
 개발자가 직접 검증할 수 있는 프로젝트를 제공하는 것이 목적입니다.
 
+## AI 코딩 도구로 도입하기
+
+프로젝트를 연 Claude Code·Codex·Cursor 등에 아래 내용을 붙여 넣으세요.
+
+```text
+이 프로젝트에 Inko PDF 뷰어·주석 SDK(npm: inko-pdf-sdk)를 도입해 줘.
+먼저 https://raw.githubusercontent.com/sinabin/inko-sdk/main/docs/ai-integration.md 를 끝까지 읽고 그 순서대로 진행해.
+- PDF를 열 화면: [예: 계약서 상세 페이지]
+- 주석 저장: 이 프로젝트의 기존 DB와 권한 검사 방식을 따라 구현
+- 끝나면 브라우저에서 그리기 → 저장 → 새로고침 후 복원까지 확인하고 결과를 알려 줘.
+```
+
+AI가 읽는 지침 원문은 [docs/ai-integration.md](docs/ai-integration.md)입니다.
+
 ## 제공 범위
 
 - PDF.js 기반 PDF 렌더링
@@ -123,12 +137,16 @@ cp node_modules/inko-pdf-sdk/sdk/inko-sdk.js public/inko-sdk.js
     },
   })
 
-  // 별도 바이너리 경로: 네이티브 AcroForm 값을 PDF 바이트에 기록합니다.
-  const pdfBytes = await viewer.exportPdf()
+  // PDF 로드 후 버튼 클릭 같은 사용자 동작에서 호출합니다.
+  async function exportFiles() {
+    // 별도 바이너리 경로: 네이티브 AcroForm 값을 PDF 바이트에 기록합니다.
+    const pdfBytes = await viewer.exportPdf()
 
-  // 전달본: AcroForm + 현재 Inko 그림 전체. canvasData 자체는 포함하지 않습니다.
-  const { pdfBytes: deliveryPdf, report } = await viewer.exportFlattenedPdf()
-  if (report.hasFailures) throw new Error('일부 주석을 PDF에 반영하지 못했습니다')
+    // 전달본: AcroForm + 현재 Inko 그림 전체. canvasData 자체는 포함하지 않습니다.
+    const { pdfBytes: deliveryPdf, report } = await viewer.exportFlattenedPdf()
+    if (report.hasFailures) throw new Error('일부 주석을 PDF에 반영하지 못했습니다')
+    return { pdfBytes, deliveryPdf }
+  }
 </script>
 ```
 
@@ -204,6 +222,7 @@ gh attestation verify inko-pdf-sdk-1.2.0.tgz --repo sinabin/inko-sdk
 
 ## 문서
 
+- [AI 코딩 도구용 도입 지침](docs/ai-integration.md)
 - [통합 가이드](docs/integration-guide.md)
 - [아키텍처](docs/architecture.md)
 - [데이터 흐름](docs/data-flow.md)

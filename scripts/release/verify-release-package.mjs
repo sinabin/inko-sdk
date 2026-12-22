@@ -24,6 +24,7 @@ for (const required of [
   'README.md',
   'README.ko.md',
   'THIRD_PARTY_NOTICES.md',
+  'docs/ai-integration.md',
   'docs/integration-guide.md',
   'docs/oss/asset-provenance.md',
   'example/index.html',

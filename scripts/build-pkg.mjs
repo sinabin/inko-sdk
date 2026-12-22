@@ -57,6 +57,7 @@ cpSync(
 )
 
 const packageDocs = [
+  'ai-integration.md',
   'architecture.md',
   'data-flow.md',
   'factory-function-pattern.md',

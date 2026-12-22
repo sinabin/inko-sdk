@@ -104,6 +104,7 @@ for (const required of [
   'src/lib/pdf/pdfCanvasFlatten.ts',
   'src/lib/pdf/pdfFlattenFont.ts',
   'src/lib/pdf/pdfStructTreeLayer.ts',
+  'docs/ai-integration.md',
   'docs/performance.md',
   'scripts/fixtures/generate-pdf-feature-surface.py',
   'scripts/perf/generate-fixture.d.mts',

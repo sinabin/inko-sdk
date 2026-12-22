@@ -14,6 +14,21 @@ by the host.
 Inko is maintained by [NextH](https://nexth.co.kr/). The project is published
 to make the implementation and its limits directly verifiable.
 
+## Add Inko with an AI coding agent
+
+Paste this into Claude Code, Codex, Cursor, or another coding agent opened in
+your project:
+
+```text
+Add the Inko PDF viewer and annotation SDK (npm: inko-pdf-sdk) to this project.
+Read https://raw.githubusercontent.com/sinabin/inko-sdk/main/docs/ai-integration.md in full first and follow its steps in order.
+- Screen that should open the PDF: [for example, the contract detail page]
+- Store annotations with this project's existing database and permission checks.
+- When done, verify in a browser that a drawing survives save and reload, and report the result.
+```
+
+The instructions live in [docs/ai-integration.md](docs/ai-integration.md).
+
 ## What Inko provides
 
 - PDF rendering powered by PDF.js
@@ -129,12 +144,16 @@ cp node_modules/inko-pdf-sdk/sdk/inko-sdk.js public/inko-sdk.js
     },
   })
 
-  // Separate binary path: native AcroForm values are written into PDF bytes.
-  const pdfBytes = await viewer.exportPdf()
+  // Call these from a user action, after the PDF has loaded.
+  async function exportFiles() {
+    // Separate binary path: native AcroForm values are written into PDF bytes.
+    const pdfBytes = await viewer.exportPdf()
 
-  // Delivery copy: AcroForms + every current Inko drawing, no canvasData embedded.
-  const { pdfBytes: deliveryPdf, report } = await viewer.exportFlattenedPdf()
-  if (report.hasFailures) throw new Error('Some annotations could not be flattened')
+    // Delivery copy: AcroForms + every current Inko drawing, no canvasData embedded.
+    const { pdfBytes: deliveryPdf, report } = await viewer.exportFlattenedPdf()
+    if (report.hasFailures) throw new Error('Some annotations could not be flattened')
+    return { pdfBytes, deliveryPdf }
+  }
 </script>
 ```
 
@@ -216,6 +235,7 @@ gh attestation verify inko-pdf-sdk-1.2.0.tgz --repo sinabin/inko-sdk
 
 ## Documentation
 
+- [Instructions for AI coding agents](docs/ai-integration.md)
 - [Integration guide](docs/integration-guide.md)
 - [Architecture](docs/architecture.md)
 - [Data flow](docs/data-flow.md)

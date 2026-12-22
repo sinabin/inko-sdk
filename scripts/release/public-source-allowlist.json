@@ -36,6 +36,7 @@
     "tests/visual/"
   ],
   "additionalFiles": [
+    "docs/ai-integration.md",
     "docs/architecture.md",
     "docs/data-flow.md",
     "docs/factory-function-pattern.md",
