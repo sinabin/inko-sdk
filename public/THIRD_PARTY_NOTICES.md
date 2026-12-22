@@ -35,7 +35,7 @@ locked Paper.js distribution and confirmed in the generated bundle.
 | `pretendard` | 1.3.9 | OFL-1.1 | `third_party_licenses/pretendard-OFL-1.1.txt` |
 | `svelte` | 5.56.10 | MIT | `third_party_licenses/svelte-MIT.txt` |
 | `tslib` | 1.14.1 | 0BSD | `third_party_licenses/tslib-0BSD.txt` |
-| `vite` | 7.3.6 | MIT | `third_party_licenses/vite-runtime-MIT.txt` |
+| `vite` | 7.3.8 | MIT | `third_party_licenses/vite-runtime-MIT.txt` |
 <!-- inko-artifact-components:end -->
 
 Paper.js contains its vendored Acorn 0.5.0 parser and also resolves the locked
